@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Google Advanced Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        body {
+            background: #fff;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px 30px;
+        }
+
+        /* Top-right navigation */
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .top-nav a {
+            color: #202124;
+            text-decoration: none;
+        }
+
+        .top-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header */
+        .page-header {
+            margin-top: 60px;
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            color: #d93025;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #ebebeb;
+            margin-top: 15px;
+        }
+
+        /* Form layout */
+        .advanced-form {
+            max-width: 900px;
+            margin-top: 30px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 20px;
+        }
+
+        .row label {
+            width: 220px;
+            font-size: 13px;
+            color: #202124;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        .row input[type="text"] {
+            flex: 1;
+            max-width: 550px;
+            height: 32px;
+            padding: 4px 10px;
+            border: 1px solid #dfe1e5;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .row input[type="text"]:focus {
+            border-color: #4285f4;
+            box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.4);
+        }
+
+        /* Submit button (blue, bottom-right of the fields) */
+        .submit-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            max-width: 550px;
+            margin-left: 240px;
+            /* aligns with inputs */
+            margin-top: 10px;
+        }
+
+        .btn-advanced {
+            background: #4285f4;
+            border: 1px solid #4285f4;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 0 18px;
+            height: 34px;
+            cursor: pointer;
+        }
+
+        .btn-advanced:hover {
+            background: #357ae8;
+            border-color: #357ae8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-nav">
+        <a href="index.html">Google Search</a>
+        <a href="image.html">Images</a>
+    </div>
+
+    <div class="page-header">
+        <h1 class="page-title">Advanced Search</h1>
+        <hr class="divider">
+    </div>
+
+    <form class="advanced-form" action="https://www.google.com/search" method="GET">
+        <div class="row">
+            <label>Find pages with… “all these words:”</label>
+            <input type="text" name="as_q" placeholder="">
+        </div>
+        <div class="row">
+            <label>Find pages with… “this exact word or phrase:”</label>
+            <input type="text" name="as_epq" placeholder="">
+        </div>
+        <div class="row">
+            <label>Find pages with… “any of these words:”</label>
+            <input type="text" name="as_oq" placeholder="">
+        </div>
+        <div class="row">
+            <label>Find pages with… “none of these words:”</label>
+            <input type="text" name="as_eq" placeholder="">
+        </div>
+
+        <div class="submit-wrapper">
+            <input type="submit" value="Advanced Search" class="btn-advanced">
+        </div>
+    </form>
+</body>
+
+</html>
