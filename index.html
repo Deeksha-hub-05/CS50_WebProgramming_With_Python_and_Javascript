@@ -2,10 +2,73 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
-        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <link rel="stylesheet" href="index.scss">
+    <meta charset="UTF-8">
     <title>Search</title>
+    <!-- Keep Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <!-- Put your SCSS/CSS here -->
+    <style>
+        .navbar-nav a {
+            font-size: x-small;
+            color: black !important;
+        }
+
+        .nav-item:hover {
+            text-decoration: underline;
+        }
+
+        .form-rounded {
+            border-radius: 50px;
+            width: 480px;
+        }
+
+        .form-control:focus {
+            border-color: #A4A4A4;
+            -webkit-box-shadow: none;
+            box-shadow: none;
+        }
+
+        .mt {
+            margin-top: 90px;
+        }
+
+        h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .btn-pri {
+            color: #616161;
+            border-radius: 5px;
+            padding: 5px 8px;
+            background-color: rgb(231, 228, 228);
+            border-width: 0px;
+            font-size: x-small;
+            margin-right: 8px;
+            margin-top: 20px;
+        }
+
+        .btn-pri:hover {
+            color: black;
+            border: 1px solid grey;
+        }
+
+        /* Note: Your image search page uses this class */
+        .submit-icon {
+            position: relative;
+            max-width: 35px;
+            max-height: 35px;
+        }
+
+        .btn-xss {
+            padding: .5rem .4rem;
+            font-size: .75rem;
+            line-height: .5;
+            border-radius: .2rem;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
@@ -16,32 +79,33 @@
             <a class="nav-item nav-link" href="advanced-search.html">Advanced Search</a>
         </div>
     </nav>
+
     <div class="d-flex justify-content-center align-items-center container mt">
         <h1 class="text-primary">G</h1>
         <h1 class="text-danger">o</h1>
         <h1 class="text-warning">o</h1>
         <h1 class="text-primary">g</h1>
-        <h1 class="text-success">o</h1>
-        <h1 class="text-danger">l</h1>
+        <h1 class="text-success">l</h1>
+        <h1 class="text-danger">e</h1>
     </div>
+
     <div class="d-flex justify-content-center align-items-center container">
-        <form action="https://google.com/search">
+        <form action="https://www.google.com/search" method="GET">
             <div class="row">
-                <div class="form-group col-md-12">
-                    <input type="text" name="q" class="form-control form-rounded" placeholder="&#128269;">
+                <div class="form-group col-md-12 text-center">
+                    <input type="text" name="q" class="form-control form-rounded mx-auto" placeholder="&#128269;">
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-sm-12 text-center">
-                    <input type="submit" name=btnG value="Google Search" class="btn-pri">
-                    <input type="submit" name=btnI value="I'm Feeling Lucky" class="btn-pri">
+                    <input type="submit" name="btnG" value="Google Search" class="btn-pri">
+                    <input type="submit" name="btnI" value="I'm Feeling Lucky" class="btn-pri"
+                        formaction="https://www.google.com/search?btnI=1">
                 </div>
             </div>
-
         </form>
     </div>
-
 </body>
 
 </html>

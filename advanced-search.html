@@ -2,74 +2,206 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
-        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <link rel="stylesheet" href="index.scss">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Advanced Search</title>
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            color: #202124;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background-color: #f1f3f4;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .top-nav .logo {
+            font-size: 24px;
+            font-weight: 500;
+            color: #4285f4;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .top-nav a.nav-link {
+            color: #202124;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 20px;
+        }
+
+        .top-nav a.nav-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Header Section */
+        .page-header {
+            padding: 30px 40px 20px 40px;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .page-header h1 {
+            color: #d93025;
+            font-size: 20px;
+            font-weight: 400;
+        }
+
+        /* Form Layout */
+        .form-container {
+            padding: 40px;
+            max-width: 1100px;
+        }
+
+        .form-instructions {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .form-instructions .right-text {
+            color: #5f6368;
+            width: 380px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .form-row label.field-label {
+            width: 200px;
+            font-size: 13px;
+            color: #202124;
+        }
+
+        .form-row input[type="text"] {
+            width: 550px;
+            height: 30px;
+            padding: 5px 10px;
+            border: 1px solid #dfe1e5;
+            border-radius: 2px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-row input[type="text"]:focus {
+            border-color: #4285f4;
+            box-shadow: 0 0 0 1px rgba(66, 133, 244, 0.3);
+        }
+
+        .form-row .hint-text {
+            width: 380px;
+            font-size: 12px;
+            color: #5f6368;
+            margin-left: 20px;
+        }
+
+        /* Submit Button */
+        .submit-row {
+            display: flex;
+            margin-top: 30px;
+        }
+
+        .submit-row .spacer {
+            width: 200px;
+            /* Aligns with the input box */
+        }
+
+        .btn-submit {
+            background-color: #4d90fe;
+            border: 1px solid #3079ed;
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #357ae8;
+        }
+    </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-sm navbar-light justify-content-between bg-light">
-        <a class="navbar-brand" href="#">Googol</a>
-        <div class="navbar-nav justify-content-end">
-            <a class="nav-item nav-link" href="index.html">Google Search</a>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <a href="index.html" class="logo">Google</a>
+        <div>
+            <a href="index.html" class="nav-link">Google Search</a>
+            <a href="image-search.html" class="nav-link">Image Search</a>
         </div>
     </nav>
 
-    <div>
-        <p class="text-danger ml-3">Advanced search</p>
-        <hr>
-        </hr>
+    <!-- Page Title -->
+    <div class="page-header">
+        <h1>Advanced Search</h1>
     </div>
 
-    <div class="small">
-        <div class="ml-3 mb-2">
-            <div class="d-inline mr-as">Find pages with...</div>
-            <div class="d-inline font-weight-bold text-muted">To do this in the search box.</div>
+    <!-- Form Container -->
+    <div class="form-container">
+
+        <div class="form-instructions">
+            <div>Find pages with...</div>
+            <div class="right-text">To do this in the search box.</div>
         </div>
 
-        <div class="small">
-            <form class="col-12" action="https://google.com/search">
-                <div class="form-row mb-2">
-                    <label class="col-sm-2 col-form-label" for="all">all these words:</label>
-                    <input type="text" class="form-control form-control-sm col-sm-4 mr-2" name="as_q" />
-                    <label class="col-sm-2 col-form-label" for="all">Type the important words: tri-colour rat
-                        terrier</label>
+        <form action="https://www.google.com/search" method="GET">
+            <!-- Row 1 -->
+            <div class="form-row">
+                <label class="field-label" for="as_q">all these words:</label>
+                <input type="text" id="as_q" name="as_q">
+                <div class="hint-text">Type the important words: tri-colour rat terrier</div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="form-row">
+                <label class="field-label" for="as_epq">this exact word or phrase:</label>
+                <input type="text" id="as_epq" name="as_epq">
+                <div class="hint-text">Put exact words in quotes: "rat terrier"</div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="form-row">
+                <label class="field-label" for="as_oq">any of these words:</label>
+                <input type="text" id="as_oq" name="as_oq">
+                <div class="hint-text">Type OR between all the words you want: miniature OR standard</div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="form-row">
+                <label class="field-label" for="as_eq">none of these words:</label>
+                <input type="text" id="as_eq" name="as_eq">
+                <div class="hint-text">Put a minus sign just before words that you don't want: -rodent, -"Jack Russell"
                 </div>
+            </div>
 
-                <div class="form-row mb-2">
-                    <label class="col-sm-2 col-form-label" for="all">this exact word or phrase:</label>
-                    <input type="text" class="form-control form-control-sm col-sm-4 mr-2" name="as_epq" />
-                    <label class="col-sm-2 col-form-label" for="all">Put exact words in quotes: "rat terrier"</label>
-                </div>
-
-                <div class="form-row mb-2">
-                    <label class="col-sm-2 col-form-label" for="all">any of these words:</label>
-                    <input type="text" class="form-control form-control-sm col-sm-4 mr-2" name="as_oq" />
-                    <label class="col-form-label" for="all">Type OR between all the words you want: miniature OR
-                        standard</label>
-                </div>
-
-                <div class="form-row mb-2">
-                    <label class="col-sm-2 col-form-label" for="all">none of these words:</label>
-                    <input type="text" class="form-control form-control-sm col-sm-4 mr-2" name="as_eq" />
-                    <label class="col-form-label" for="all">Put a minus sign just before words that you don't want:
-                        -rodent, -"Jack Russell"</label>
-                </div>
-
-                <div class="form-row mb-2">
-                    <label class="col-sm-5"></label>
-                    <input type="submit" value="Advanced Search" class="btn btn-primary btn-xss">
-                </div>
-
-            </form>
-        </div>
-
-
-
+            <!-- Submit Button -->
+            <div class="submit-row">
+                <div class="spacer"></div>
+                <input type="submit" value="Advanced Search" class="btn-submit">
+            </div>
+        </form>
     </div>
-
-
 
 </body>
 

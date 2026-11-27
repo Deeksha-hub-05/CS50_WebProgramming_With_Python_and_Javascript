@@ -2,40 +2,178 @@
 <html lang="en">
 
 <head>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
-        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <link rel="stylesheet" href="index.scss">
-    <title>Googol Images</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Images</title>
+    <style>
+        /* Global Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fff;
+            min-height: 100vh;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .top-nav a {
+            color: #202124;
+            text-decoration: none;
+        }
+
+        .top-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 100px;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 75px;
+            font-weight: 500;
+            letter-spacing: -3px;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: baseline;
+            user-select: none;
+        }
+
+        .logo span:nth-child(1) {
+            color: #4285F4;
+        }
+
+        /* G */
+        .logo span:nth-child(2) {
+            color: #EA4335;
+        }
+
+        /* o */
+        .logo span:nth-child(3) {
+            color: #FBBC05;
+        }
+
+        /* o */
+        .logo span:nth-child(4) {
+            color: #4285F4;
+        }
+
+        /* g */
+        .logo span:nth-child(5) {
+            color: #34A853;
+        }
+
+        /* l */
+        .logo span:nth-child(6) {
+            color: #EA4335;
+        }
+
+        /* e */
+
+        .images-subtitle {
+            color: #4285F4;
+            font-size: 20px;
+            font-weight: normal;
+            letter-spacing: normal;
+            margin-left: 12px;
+        }
+
+        /* Search Form */
+        .search-form {
+            width: 100%;
+            max-width: 580px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #dfe1e5;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            background-color: #fff;
+        }
+
+        .search-input:hover,
+        .search-input:focus {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+            border-color: rgba(223, 225, 229, 0);
+        }
+
+        /* Submit Button */
+        .search-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #f1f3f4;
+            border-color: #dadce0;
+            color: #202124;
+            box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-sm navbar-light justify-content-between">
-        <a class="navbar-brand" href="#"></a>
-        <div class="navbar-nav justify-content-end">
-            <a class="nav-item nav-link" href="index.html">Google Search</a>
-        </div>
-    </nav>
-
-    <div class="d-flex justify-content-center align-items-center container mt">
-        <h1 class="text-primary">G</h1>
-        <h1 class="text-danger">o</h1>
-        <h1 class="text-warning">o</h1>
-        <h1 class="text-primary">g</h1>
-        <h1 class="text-success">o</h1>
-        <h1 class="text-danger">l</h1>
-        <span class="text-primary">images</span>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <a href="index.html">Google Search</a>
+        <a href="advanced-search.html">Advanced Search</a>
     </div>
 
-    <div class="d-flex justify-content-center align-items-center container">
-        <form action="https://google.com/search">
-            <div class="form-group row">
-                <input type="hidden" name="tbm" value="isch">
-                <input type="text" name="q" class="form-control form-rounded" placeholder="&#128269;">
-                <input type="image" src="images/search.png" alt="Submit" class="submit-icon">
-            </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Logo -->
+        <div class="logo">
+            <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+            <span class="images-subtitle">images</span>
+        </div>
 
+        <!-- Search Form -->
+        <form class="search-form" action="https://www.google.com/search" method="GET">
+            <!-- Hidden field for Image Search -->
+            <input type="hidden" name="tbm" value="isch">
+
+            <input type="text" name="q" class="search-input" placeholder="Search Images" autocomplete="off" autofocus>
+
+            <input type="submit" value="Google Search" class="search-btn">
         </form>
     </div>
+
 </body>
 
 </html>
